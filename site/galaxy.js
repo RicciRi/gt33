@@ -15,8 +15,8 @@
   const PERSPECTIVE = 0.22; // the near side of the disc looks a bit larger
   const ROT = -0.3; // tilt of the disc on screen, radians
   const SPEED = 0.03; // rotation, radians per second
-  const INSIDE = [255, 200, 140]; // warm gold core
-  const OUTSIDE = [88, 108, 255]; // cool blue rim
+  let inside = [255, 200, 140]; // core colour: warm gold
+  let outside = [88, 108, 255]; // rim colour: cool blue
   const STEPS = 12; // colour steps from core to rim
   const COS = Math.cos(ROT);
   const SIN = Math.sin(ROT);
@@ -29,6 +29,7 @@
   let stars = [];
   let sprites = [];
   let colors = [];
+  let coreStops = [];
   let tx = 0; // pointer target, -1..1
   let ty = 0;
   let px = 0; // eased parallax
@@ -49,7 +50,24 @@
     return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
   };
 
-  const mix = (t) => INSIDE.map((c, i) => Math.round(c + (OUTSIDE[i] - c) * t));
+  const mix = (t) => inside.map((c, i) => Math.round(c + (outside[i] - c) * t));
+
+  // colours derived from the core and rim colours
+  function paint() {
+    colors = Array.from({ length: STEPS }, (_, i) => {
+      const [r, g, b] = mix(i / (STEPS - 1));
+      return `rgb(${r}, ${g}, ${b})`;
+    });
+    sprites = [sprite(outside), sprite([150, 110, 255]), sprite(inside)];
+    const light = (k) => inside.map((c) => Math.round(c + (255 - c) * k)).join(", ");
+    coreStops = [
+      [0, `rgba(${light(0.45)}, 0.6)`],
+      [0.05, `rgba(${light(0.2)}, 0.38)`],
+      [0.2, `rgba(${inside.join(", ")}, 0.12)`],
+      [0.55, `rgba(${outside.join(", ")}, 0.035)`],
+      [1, "rgba(0, 0, 0, 0)"],
+    ];
+  }
 
   function sprite([r, g, b]) {
     const s = document.createElement("canvas");
@@ -91,11 +109,7 @@
     const small = w < 700;
     R = Math.min(Math.max(w, h) * 0.6, 1100);
 
-    colors = Array.from({ length: STEPS }, (_, i) => {
-      const [r, g, b] = mix(i / (STEPS - 1));
-      return `rgb(${r}, ${g}, ${b})`;
-    });
-    sprites = [sprite([110, 130, 255]), sprite([150, 110, 255]), sprite([255, 190, 140])];
+    paint();
 
     bands = colors.map(() => []);
     const count = small ? 6500 : 16000;
@@ -192,11 +206,7 @@
     ctx.rotate(ROT);
     ctx.scale(1, TILT * 1.3);
     const core = ctx.createRadialGradient(0, 0, 0, 0, 0, R * 0.55);
-    core.addColorStop(0, "rgba(255, 232, 196, 0.6)");
-    core.addColorStop(0.05, "rgba(255, 214, 160, 0.38)");
-    core.addColorStop(0.2, "rgba(255, 180, 120, 0.12)");
-    core.addColorStop(0.55, "rgba(110, 120, 255, 0.035)");
-    core.addColorStop(1, "rgba(0, 0, 0, 0)");
+    for (const [at, color] of coreStops) core.addColorStop(at, color);
     ctx.globalAlpha = 1;
     ctx.fillStyle = core;
     ctx.fillRect(-R, -R, 2 * R, 2 * R);
@@ -273,6 +283,17 @@
   }
 
   build();
+
+  // lets a page recolour the galaxy: setTheme([r, g, b] core, [r, g, b] rim)
+  window.gt33Galaxy = {
+    setTheme(core, rim) {
+      inside = core;
+      outside = rim;
+      paint();
+      if (reduceMotion) draw(20, 0);
+    },
+  };
+
   if (reduceMotion) {
     draw(20, 0); // a single still frame
   } else {
