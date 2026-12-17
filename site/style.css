@@ -1,25 +1,206 @@
+/* Bodoni Moda: SIL Open Font License 1.1, see fonts/OFL.txt */
+@font-face {
+  font-family: "Bodoni Moda";
+  src: url("fonts/bodoni-moda-latin.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --gold: #c9a96e;
+  --champagne: #e9dcc0;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
 }
 
 body {
+  background: #000;
+  color: var(--champagne);
+  font-family: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Animated galaxy (galaxy.js) */
+#galaxy {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 3s ease;
+}
+
+#galaxy.is-ready {
+  opacity: 1;
+}
+
+.vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.75) 100%);
+}
+
+.frame {
+  position: fixed;
+  inset: 20px;
+  pointer-events: none;
+  border: 1px solid rgba(201, 169, 110, 0.16);
+  animation: fade 2s ease 0.6s both;
+}
+
+.hero {
+  position: relative;
+  z-index: 1;
   min-height: 100vh;
-  display: grid;
-  place-items: center;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   padding: 24px;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  background: #0f172a;
-  color: #e2e8f0;
   text-align: center;
 }
 
-h1 {
-  font-size: clamp(2rem, 6vw, 3.5rem);
-  margin-bottom: 0.5em;
+/* soft darkness behind the text so it reads over the bright core */
+.hero::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(900px, 130vw);
+  height: min(460px, 60vh);
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0));
+  z-index: -1;
+  pointer-events: none;
 }
 
-p {
-  color: #94a3b8;
-  font-size: 1.125rem;
+.wordmark {
+  font-family: "Bodoni Moda", Didot, "Bodoni 72", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(4.5rem, 17vw, 13rem);
+  line-height: 1;
+  letter-spacing: 0.14em;
+  padding-left: 0.14em; /* balances the trailing letter-spacing */
+  background: linear-gradient(105deg, #7d6a4b 0%, #cdb68c 22%, #fff7e6 38%, #d9c39b 52%, #8a7655 72%, #e6d4ae 88%, #7d6a4b 100%);
+  background-size: 250% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation:
+    rise 2.6s cubic-bezier(0.16, 0.84, 0.24, 1) 0.3s both,
+    sheen 10s ease-in-out 3s infinite;
+}
+
+.rule {
+  width: 72px;
+  height: 1px;
+  margin: 2.2rem auto 1.6rem;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  animation: grow 1.6s cubic-bezier(0.16, 0.84, 0.24, 1) 1.6s both;
+}
+
+.tagline {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.62em;
+  padding-left: 0.62em;
+  text-transform: uppercase;
+  color: rgba(233, 220, 192, 0.8);
+  animation: fade 1.8s ease 2.1s both;
+}
+
+.footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 40px;
+  z-index: 1;
+  text-align: center;
+  font-size: 0.62rem;
+  letter-spacing: 0.5em;
+  padding-left: 0.5em;
+  text-transform: uppercase;
+  color: rgba(233, 220, 192, 0.4);
+  animation: fade 2s ease 2.6s both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    letter-spacing: 0.45em;
+    filter: blur(14px);
+  }
+  to {
+    opacity: 1;
+    letter-spacing: 0.14em;
+    filter: blur(0);
+  }
+}
+
+@keyframes sheen {
+  0% {
+    background-position: 100% 0;
+  }
+  60%,
+  100% {
+    background-position: 0% 0;
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .frame {
+    inset: 12px;
+  }
+
+  .footer {
+    bottom: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  #galaxy {
+    opacity: 1;
+  }
 }

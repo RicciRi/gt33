@@ -1,15 +1,32 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Скоро открытие</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>GT33 — Coming Soon</title>
+  <meta name="description" content="GT33 is coming soon.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gt33.eu/">
+  <meta property="og:title" content="GT33">
+  <meta property="og:description" content="Coming soon.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/bodoni-moda-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
-    <h1>Сайт в разработке</h1>
-    <p>Скоро здесь появится что-то интересное.</p>
+  <canvas id="galaxy" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="frame" aria-hidden="true"></div>
+
+  <main class="hero">
+    <h1 class="wordmark">GT33</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="tagline">Coming soon</p>
   </main>
+
+  <footer class="footer">gt33.eu</footer>
+
+  <script src="galaxy.js" defer></script>
 </body>
 </html>
