@@ -15,7 +15,7 @@
   const PERSPECTIVE = 0.22; // the near side of the disc looks a bit larger
   const ROT = -0.3; // tilt of the disc on screen, radians
   const SPEED = 0.03; // rotation, radians per second
-  let inside = [255, 200, 140]; // core colour: warm gold
+  let inside = [236, 240, 255]; // core colour: silver-white
   let outside = [88, 108, 255]; // rim colour: cool blue
   const STEPS = 12; // colour steps from core to rim
   const COS = Math.cos(ROT);
